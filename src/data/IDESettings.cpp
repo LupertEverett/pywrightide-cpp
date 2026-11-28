@@ -249,3 +249,23 @@ void IDESettings::setHighlightMatchingText(bool newValue)
 {
     m_settings->setValue(HIGHLIGHT_MATCHING_TEXT_KEY, newValue);
 }
+
+bool IDESettings::getHighlightFillRect() const
+{
+    return m_settings->value(HIGHLIGHT_FILL_RECT_KEY, true).toBool();
+}
+
+void IDESettings::setHighlightFillRect(bool newValue)
+{
+    m_settings->setValue(HIGHLIGHT_FILL_RECT_KEY, newValue);
+}
+
+bool IDESettings::getImageViewerZoomStyle() const
+{
+    return m_settings->value(IMAGE_VIEWER_USE_CONTROL_TO_ZOOM_KEY, false).toBool();
+}
+
+void IDESettings::setImageViewerZoomStyle(bool newValue)
+{
+    m_settings->setValue(IMAGE_VIEWER_USE_CONTROL_TO_ZOOM_KEY, newValue);
+}

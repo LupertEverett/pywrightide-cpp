@@ -96,6 +96,12 @@ class IDESettings
         bool getHighlightMatchingText() const;
         void setHighlightMatchingText(bool newValue);
 
+        bool getHighlightFillRect() const;
+        void setHighlightFillRect(bool newValue);
+
+        bool getImageViewerZoomStyle() const;
+        void setImageViewerZoomStyle(bool newValue);
+
     private:
         QSettings* m_settings;
 
