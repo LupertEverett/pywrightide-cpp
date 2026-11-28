@@ -7,6 +7,7 @@
 #include "widgets/IDETabWidget.hpp"
 #include "ScintillaEdit.h"
 
+#include <memory>
 #include <filesystem>
 
 namespace fs = std::filesystem;
@@ -56,12 +57,16 @@ class FileEditWidget : public IDETabWidget
     private:
         void connectSignalsAndSlots();
         void prepareMainLayout();
+        void createFontInfos(const QString& fontName, int fontSize, bool boldFont);
+        void setupMargins();
+        void adjustLineMarginSize();
+        void adjustHorizontalScrollWidth();
         void loadFileContents(const fs::path& selectedFile);
         void emitFileModified();
 
         ScintillaEdit* m_scintilla;
-        QFont* m_font;
-        QFontMetrics* m_fontMetrics;
+        std::unique_ptr<QFont> m_font;
+        std::unique_ptr<QFontMetrics> m_fontMetrics;
         fs::path m_pyWrightDir;
         fs::path m_filePath;
         fs::path m_fileFolder;
@@ -75,6 +80,8 @@ class FileEditWidget : public IDETabWidget
         void handleSavePointChanged(bool dirty);
         void handleUpdateUI(Scintilla::Update update);
         // void handleCursorPositionChanged();
+        void handleModified(Scintilla::ModificationFlags type, Scintilla::Position position, Scintilla::Position length, Scintilla::Position linesAdded,
+		      const QByteArray& text, Scintilla::Position line, Scintilla::FoldLevel foldNow, Scintilla::FoldLevel foldPrev);
         void handleSelectionChanged();
         void handleTextChanged();
 };

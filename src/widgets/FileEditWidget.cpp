@@ -1,4 +1,5 @@
 #include "widgets/FileEditWidget.hpp"
+#include "data/IDESettings.hpp"
 
 #include <QBoxLayout>
 #include <QFile>
@@ -6,6 +7,8 @@
 #include <QFileDialog>
 #include <QTimer>
 #include <QKeyEvent>
+
+#include <cstdint>
 
 FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& filePath, QWidget* parent)
     : IDETabWidget(TabKind::FileEditing, parent),
@@ -19,6 +22,14 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
       m_isFileModified(false),
       m_isANewFile(filePath.empty())
 {
+
+    auto settings = IDESettings::getSettings();
+    auto fontName = settings.getFontName();
+    auto fontSize = settings.getFontSize();
+    bool boldFont = settings.getFontBoldness();
+
+    createFontInfos(fontName, fontSize, boldFont);
+
     if (!m_isANewFile)
     {
         m_fileName = QString{m_filePath.filename().c_str()};
@@ -26,6 +37,8 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
     }
 
     m_scintilla->send(SCI_EMPTYUNDOBUFFER);
+
+    setupMargins();
 
     connectSignalsAndSlots();
     prepareMainLayout();
@@ -38,6 +51,8 @@ void FileEditWidget::connectSignalsAndSlots()
         this, &FileEditWidget::handleUpdateUI);
     connect(m_scintilla, &ScintillaEdit::savePointChanged,
         this, &FileEditWidget::handleSavePointChanged);
+    connect(m_scintilla, &ScintillaEdit::modified,
+        this, &FileEditWidget::handleModified);
 }
 
 void FileEditWidget::prepareMainLayout()
@@ -48,6 +63,52 @@ void FileEditWidget::prepareMainLayout()
     mainLayout->setContentsMargins(0, 0, 0, 0);
 
     setLayout(mainLayout);
+}
+
+void FileEditWidget::createFontInfos(const QString& fontName, int fontSize, bool boldFont)
+{
+    m_font = std::make_unique<QFont>(fontName, fontSize);
+    m_font->setBold(boldFont);
+
+    m_fontMetrics = std::make_unique<QFontMetrics>(*m_font);
+}
+
+void FileEditWidget::setupMargins()
+{
+    m_scintilla->setMargins(3);
+    m_scintilla->setMarginTypeN(0, SC_MARGIN_NUMBER);
+    m_scintilla->setMarginTypeN(1, SC_MARGIN_SYMBOL);
+    adjustLineMarginSize();
+    m_scintilla->setMarginWidthN(1, 30);
+    m_scintilla->setMarginWidthN(2, 1);
+}
+
+void FileEditWidget::adjustLineMarginSize()
+{
+    auto lineCount = m_scintilla->lineCount();
+
+    std::string marginText = std::string{"0"} + std::to_string(lineCount);
+
+    auto textWidth = m_scintilla->sends(SCI_TEXTWIDTH, STYLE_LINENUMBER, marginText.c_str());
+    m_scintilla->setMarginWidthN(0, textWidth);
+}
+
+void FileEditWidget::adjustHorizontalScrollWidth()
+{
+    int lineLength = 0;
+    int wordLength = 0;
+
+    for (auto line = 0 ; line < m_scintilla->lineCount() ; line++)
+    {
+        if (lineLength < m_scintilla->lineLength(line))
+        {
+            lineLength = m_scintilla->lineLength(line);
+            auto lineText = m_scintilla->getLine(line);
+            wordLength = m_fontMetrics->boundingRect(QString::fromUtf8(lineText)).width();
+        }
+    }
+
+    m_scintilla->setScrollWidth(wordLength);
 }
 
 void FileEditWidget::supplyBuiltinMacrosToLexer(const QStringList& macros)
@@ -68,6 +129,7 @@ void FileEditWidget::supplyCaseMacrosToLexer(const QStringList &macros)
 void FileEditWidget::supplyFontPropertiesToLexer(const QString &fontName, int fontSize, bool boldFont)
 {
     // TODO: Implement
+    createFontInfos(fontName, fontSize, boldFont);
 }
 
 void FileEditWidget::supplyEditorColorThemeToLexer()
@@ -189,6 +251,15 @@ void FileEditWidget::loadFileContents(const fs::path& selectedFile)
         m_scintilla->setText(in.readAll().toStdString().c_str());
 
         readFile.close();
+
+        auto settings = IDESettings::getSettings();
+
+        bool wordWrap = settings.getEditorEnableWordWrap();
+
+        setWordWrap(wordWrap);
+
+        if (!wordWrap)
+            adjustHorizontalScrollWidth();
     }
 }
 
@@ -234,6 +305,13 @@ void FileEditWidget::handleCursorPositionChanged()
 }
 */
 
+void FileEditWidget::handleModified(Scintilla::ModificationFlags type, Scintilla::Position position, Scintilla::Position length, Scintilla::Position linesAdded,
+		      const QByteArray& text, Scintilla::Position line, Scintilla::FoldLevel foldNow, Scintilla::FoldLevel foldPrev)
+{
+    if (static_cast<uint32_t>(type) & (static_cast<uint32_t>(Scintilla::ModificationFlags::InsertText) | static_cast<uint32_t>(Scintilla::ModificationFlags::DeleteText)))
+        handleTextChanged();
+}
+
 void FileEditWidget::handleSelectionChanged()
 {
     // TODO: Implement
@@ -242,4 +320,12 @@ void FileEditWidget::handleSelectionChanged()
 void FileEditWidget::handleTextChanged()
 {
     // TODO: Implement
+    adjustLineMarginSize();
+
+    // Apply code folding stuff
+
+    // Readjust the horizontal scrollbar if word wrap is disabled
+    if (!IDESettings::getSettings().getEditorEnableWordWrap())
+        adjustHorizontalScrollWidth();
+
 }
