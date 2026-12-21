@@ -10,9 +10,12 @@
 
 #include <cstdint>
 
+constexpr int NUMSTYLES = 11; // Number of styles WrightScript Lexer has
+
 FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& filePath, QWidget* parent)
     : IDETabWidget(TabKind::FileEditing, parent),
       m_scintilla(new ScintillaEdit()),
+      m_lexer(new WrightScriptLexer()),
       m_pyWrightDir(pyWrightDir),
       m_filePath(filePath),
       m_fileFolder(filePath.parent_path()),
@@ -28,7 +31,8 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
     auto fontSize = settings.getFontSize();
     bool boldFont = settings.getFontBoldness();
 
-    createFontInfos(fontName, fontSize, boldFont);
+    //createFontInfos(fontName, fontSize, boldFont);
+    setFontProperties(fontName, fontSize, boldFont);
 
     if (!m_isANewFile)
     {
@@ -37,11 +41,21 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
     }
 
     m_scintilla->send(SCI_EMPTYUNDOBUFFER);
+    m_scintilla->setChangeHistory(SC_CHANGE_HISTORY_ENABLED | SC_CHANGE_HISTORY_MARKERS);
 
     setupMargins();
 
+    if (m_lexer)
+        m_scintilla->send(SCI_SETILEXER, 0, sptr_t(m_lexer));
+
     connectSignalsAndSlots();
     prepareMainLayout();
+}
+
+FileEditWidget::~FileEditWidget()
+{
+    delete m_lexer;
+    m_lexer = nullptr;
 }
 
 void FileEditWidget::connectSignalsAndSlots()
@@ -78,8 +92,9 @@ void FileEditWidget::setupMargins()
     m_scintilla->setMargins(3);
     m_scintilla->setMarginTypeN(0, SC_MARGIN_NUMBER);
     m_scintilla->setMarginTypeN(1, SC_MARGIN_SYMBOL);
+    m_scintilla->setMarginMaskN(1, SC_MASK_HISTORY);
     adjustLineMarginSize();
-    m_scintilla->setMarginWidthN(1, 30);
+    m_scintilla->setMarginWidthN(1, 20);
     m_scintilla->setMarginWidthN(2, 1);
 }
 
@@ -108,7 +123,17 @@ void FileEditWidget::adjustHorizontalScrollWidth()
         }
     }
 
-    m_scintilla->setScrollWidth(wordLength);
+    m_scintilla->setScrollWidth(wordLength - getTotalMarginLength());
+}
+
+Scintilla::sptr_t FileEditWidget::getTotalMarginLength() const
+{
+    sptr_t result = 0;
+
+    for (sptr_t i = 0 ; i < m_scintilla->margins() ; i++)
+        result += m_scintilla->marginWidthN(i);
+
+    return result;
 }
 
 void FileEditWidget::supplyBuiltinMacrosToLexer(const QStringList& macros)
@@ -126,10 +151,16 @@ void FileEditWidget::supplyCaseMacrosToLexer(const QStringList &macros)
     // TODO: Implement
 }
 
-void FileEditWidget::supplyFontPropertiesToLexer(const QString &fontName, int fontSize, bool boldFont)
+void FileEditWidget::setFontProperties(const QString& fontName, int fontSize, bool boldFont)
 {
-    // TODO: Implement
     createFontInfos(fontName, fontSize, boldFont);
+
+    for (int i = 0 ; i < NUMSTYLES ; i++)
+    {
+        m_scintilla->styleSetFont(i, fontName.toStdString().c_str());
+        m_scintilla->styleSetSize(i, fontSize);
+        m_scintilla->styleSetBold(i, boldFont);
+    }
 }
 
 void FileEditWidget::supplyEditorColorThemeToLexer()

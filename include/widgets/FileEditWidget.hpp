@@ -4,6 +4,7 @@
 #include <QFontMetrics>
 #include <QString>
 
+#include "data/lexer/WrightScriptLexer.hpp"
 #include "widgets/IDETabWidget.hpp"
 #include "ScintillaEdit.h"
 
@@ -18,12 +19,13 @@ class FileEditWidget : public IDETabWidget
 
     public:
         FileEditWidget(const fs::path& pyWrightDir, const fs::path& filePath = "", QWidget* parent = nullptr);
+        ~FileEditWidget();
 
         void supplyBuiltinMacrosToLexer(const QStringList& macros);
         void supplyGameMacrosToLexer(const QStringList& macros);
         void supplyCaseMacrosToLexer(const QStringList& macros);
 
-        void supplyFontPropertiesToLexer(const QString& fontName, int fontSize, bool boldFont);
+        void setFontProperties(const QString& fontName, int fontSize, bool boldFont);
         void supplyEditorColorThemeToLexer();
 
         std::pair<Scintilla::sptr_t, Scintilla::sptr_t> getCursorPosition() const;
@@ -61,12 +63,14 @@ class FileEditWidget : public IDETabWidget
         void setupMargins();
         void adjustLineMarginSize();
         void adjustHorizontalScrollWidth();
+        Scintilla::sptr_t getTotalMarginLength() const;
         void loadFileContents(const fs::path& selectedFile);
         void emitFileModified();
 
         ScintillaEdit* m_scintilla;
         std::unique_ptr<QFont> m_font;
         std::unique_ptr<QFontMetrics> m_fontMetrics;
+        WrightScriptLexer* m_lexer;
         fs::path m_pyWrightDir;
         fs::path m_filePath;
         fs::path m_fileFolder;
