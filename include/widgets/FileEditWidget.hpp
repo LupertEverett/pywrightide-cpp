@@ -4,7 +4,6 @@
 #include <QFontMetrics>
 #include <QString>
 
-#include "data/lexer/WrightScriptLexer.hpp"
 #include "widgets/IDETabWidget.hpp"
 #include "ScintillaEdit.h"
 
@@ -70,7 +69,7 @@ class FileEditWidget : public IDETabWidget
         ScintillaEdit* m_scintilla;
         std::unique_ptr<QFont> m_font;
         std::unique_ptr<QFontMetrics> m_fontMetrics;
-        WrightScriptLexer* m_lexer;
+        // WrightScriptLexer* m_lexer;
         fs::path m_pyWrightDir;
         fs::path m_filePath;
         fs::path m_fileFolder;

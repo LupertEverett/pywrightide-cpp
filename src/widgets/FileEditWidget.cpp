@@ -15,7 +15,7 @@ constexpr int NUMSTYLES = 11; // Number of styles WrightScript Lexer has
 FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& filePath, QWidget* parent)
     : IDETabWidget(TabKind::FileEditing, parent),
       m_scintilla(new ScintillaEdit()),
-      m_lexer(new WrightScriptLexer()),
+      // m_lexer(new WrightScriptLexer()),
       m_pyWrightDir(pyWrightDir),
       m_filePath(filePath),
       m_fileFolder(filePath.parent_path()),
@@ -45,8 +45,8 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
 
     setupMargins();
 
-    if (m_lexer)
-        m_scintilla->send(SCI_SETILEXER, 0, sptr_t(m_lexer));
+    // if (m_lexer)
+    //  m_scintilla->send(SCI_SETILEXER, 0, sptr_t(m_lexer));
 
     connectSignalsAndSlots();
     prepareMainLayout();
@@ -54,8 +54,8 @@ FileEditWidget::FileEditWidget(const fs::path& pyWrightDir, const fs::path& file
 
 FileEditWidget::~FileEditWidget()
 {
-    delete m_lexer;
-    m_lexer = nullptr;
+    // delete m_lexer;
+    // m_lexer = nullptr;
 }
 
 void FileEditWidget::connectSignalsAndSlots()
