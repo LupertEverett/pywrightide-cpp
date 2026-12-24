@@ -15,18 +15,19 @@
 #include <QLayout>
 
 static QString welcomeLabelText = "<h1>Welcome to PyWright IDE!</h1>";
-static QString folderDoesNotExistText = QString{"<b>Notice:</b> Last open game ({})'s folder has been either moved or deleted. Please select a different folder from below."};
+static QString folderDoesNotExistText = QString{"<b>Notice:</b> Last open game (%1)'s folder has been either moved or deleted. Please select a different folder from below."};
 
 const auto fallbackGameIconPath = iconPathFromTheme(ICON_NAME_PYWRIGHT);
 
 WelcomeWidget::WelcomeWidget(QWidget* parent)
     : QWidget(parent),
       m_infoLabel(new InfoBannerWidget("", this)),
-      m_newGameButton(new QPushButton(this)),
-      m_openGameButton(new QPushButton(this)),
-      m_settingsButton(new QPushButton(this)),
-      m_aboutButton(new QPushButton(this)),
+      m_newGameButton(new QPushButton("Create New Game", this)),
+      m_openGameButton(new QPushButton("Open Game", this)),
+      m_settingsButton(new QPushButton("Settings", this)),
+      m_aboutButton(new QPushButton("About", this)),
       m_alwaysAutoloadCheckBox(new QCheckBox("Always load the last opened game at startup (skips this screen)", this)),
+      m_previousGamesList(new QTreeWidget(this)),
       m_ideIconLabel(new QLabel(this)),
       m_welcomeLabel(new QLabel(welcomeLabelText, this)),
       m_separatorLine(new QFrame(this))
