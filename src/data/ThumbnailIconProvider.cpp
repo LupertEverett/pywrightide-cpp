@@ -1,6 +1,7 @@
 #include "data/ThumbnailIconProvider.hpp"
 
 #include <QPixmap>
+#include <QFileInfo>
 
 ThumbnailIconProvider::ThumbnailIconProvider()
     : QFileIconProvider()
