@@ -35,9 +35,11 @@ set(PYWRIGHTIDE_SOURCES
     src/widgets/GameDataWidget.cpp
     src/widgets/GameIntroWidget.cpp
     src/widgets/GamePropertiesWidget.cpp
+    src/widgets/InfoBannerWidget.cpp
     src/widgets/MainWindowCentralWidget.cpp
     src/widgets/MainWindowStatusBar.cpp
     src/widgets/MainWindowTopToolbar.cpp
+    src/widgets/WelcomeWidget.cpp
     src/dialogs/NewGameDialog.cpp
     src/dialogs/AddExistingCaseDialog.cpp
     src/dialogs/CasePropertiesEditorDialog.cpp
@@ -48,9 +50,11 @@ set(PYWRIGHTIDE_SOURCES
     include/widgets/FileEditWidget.hpp
     include/widgets/GameDataWidget.hpp
     include/widgets/IDETabWidget.hpp
+    include/widgets/InfoBannerWidget.hpp
     include/widgets/MainWindowCentralWidget.hpp
     include/widgets/MainWindowStatusBar.hpp
     include/widgets/MainWindowTopToolbar.hpp
+    include/widgets/WelcomeWidget.hpp
     include/dialogs/NewGameDialog.hpp
     include/dialogs/AddExistingCaseDialog.hpp
     include/dialogs/CasePropertiesEditorDialog.hpp
