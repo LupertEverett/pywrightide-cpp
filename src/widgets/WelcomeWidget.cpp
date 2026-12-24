@@ -176,8 +176,11 @@ void WelcomeWidget::addItemToModel(QString& text)
 
     // Try to load game's icon
     // Use the fallback icon if loading fails
-    if (!gameData.gameIconPath.empty())
-        iconPixmap = QPixmap(QString{gameData.gameIconPath.c_str()});
+
+    auto iconPath = path / gameData.gameIconPath;
+
+    if (!gameData.gameIconPath.empty() && fs::exists(iconPath) && fs::is_regular_file(iconPath))
+        iconPixmap = QPixmap(QString{iconPath.c_str()});
     else
         iconPixmap = QPixmap(fallbackGameIconPath);
 
