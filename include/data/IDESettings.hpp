@@ -102,6 +102,15 @@ class IDESettings
         bool getImageViewerZoomStyle() const;
         void setImageViewerZoomStyle(bool newValue);
 
+        bool getShowDirectoryView() const;
+        void setShowDirectoryView(bool newValue);
+
+        bool getShowAssetBrowser() const;
+        void setShowAssetBrowser(bool newValue);
+
+        bool getShowLoggerView() const;
+        void setShowLoggerView(bool newValue);
+
     private:
         QSettings* m_settings;
 

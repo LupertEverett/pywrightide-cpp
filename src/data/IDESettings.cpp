@@ -269,3 +269,33 @@ void IDESettings::setImageViewerZoomStyle(bool newValue)
 {
     m_settings->setValue(IMAGE_VIEWER_USE_CONTROL_TO_ZOOM_KEY, newValue);
 }
+
+bool IDESettings::getShowDirectoryView() const
+{
+    return m_settings->value(SHOW_DIRECTORY_VIEW_KEY, true).toBool();
+}
+
+void IDESettings::setShowDirectoryView(bool newValue)
+{
+    m_settings->setValue(SHOW_DIRECTORY_VIEW_KEY, newValue);
+}
+
+bool IDESettings::getShowAssetBrowser() const
+{
+    return m_settings->value(SHOW_ASSET_BROWSER_KEY, true).toBool();
+}
+
+void IDESettings::setShowAssetBrowser(bool newValue)
+{
+    m_settings->setValue(SHOW_ASSET_BROWSER_KEY, newValue);
+}
+
+bool IDESettings::getShowLoggerView() const
+{
+    return m_settings->value(SHOW_LOGGER_VIEW_KEY, true).toBool();
+}
+
+void IDESettings::setShowLoggerView(bool newValue)
+{
+    m_settings->setValue(SHOW_LOGGER_VIEW_KEY, newValue);
+}
