@@ -3,9 +3,12 @@
 #include "dialogs/NewGameDialog.hpp"
 #include "dialogs/OpenGameDialog.hpp"
 
+#include "data/IDESettings.hpp"
+
 #include <QIcon>
 #include <QFileDialog>
 #include <QMessageBox>
+#include <QCloseEvent>
 
 
 IDEMainWindow::IDEMainWindow()
@@ -18,6 +21,12 @@ IDEMainWindow::IDEMainWindow()
     setMinimumSize(720, 540);
     setWindowIcon(QIcon("res/icons/ideicon.png"));
 
+    auto settings = IDESettings::getSettings();
+
+    m_isDirectoryViewHidden = !settings.getShowDirectoryView();
+    m_isAssetBrowserHidden = false /* !settings.getShowAssetBrowser() */;
+    m_isLoggerViewHidden = false /* !settings.getShowLoggerView() */;
+
     addToolBar(m_topToolbar);
     setCentralWidget(m_centralWidget);
     addDockWidget(Qt::LeftDockWidgetArea, m_directoryView);
@@ -26,6 +35,8 @@ IDEMainWindow::IDEMainWindow()
     connectSignalsAndSlots();
 
     m_directoryView->updateToolbarToggleButtons();
+
+    m_centralWidget->openWelcomeScreen();
 }
 
 bool IDEMainWindow::isDirectoryViewVisible() const
@@ -43,6 +54,17 @@ bool IDEMainWindow::isLoggerViewVisible() const
 {
     // TODO: Update this once the logger view is added
     return false;
+}
+
+void IDEMainWindow::switchToEditorMode()
+{
+    m_centralWidget->closeWelcomeScreen();
+    m_topToolbar->show();
+    m_statusBar->show();
+    m_directoryView->setVisible(!m_isDirectoryViewHidden);
+    // m_assetBrowser...
+    // m_loggerView...
+    connectViewVisibilitySignals();
 }
 
 void IDEMainWindow::connectSignalsAndSlots()
@@ -76,6 +98,21 @@ void IDEMainWindow::connectSignalsAndSlots()
         this, &IDEMainWindow::handleSaveButtonChange);
     connect(m_centralWidget, &MainWindowCentralWidget::undoRedoInfoChanged,
         this, &IDEMainWindow::handleUndoRedoButtonsChange);
+    connect(m_centralWidget, &MainWindowCentralWidget::welcomeScreenOpened,
+        this, &IDEMainWindow::handleOpenWelcomeScreen);
+    connect(m_centralWidget, &MainWindowCentralWidget::welcomeScreenGameSelected,
+        this, &IDEMainWindow::pickGameFolderAndOpenGamePropertiesTab);
+    connect(m_centralWidget, &MainWindowCentralWidget::welcomeScreenSettingsSelected,
+        this, &IDEMainWindow::handleSettings);
+    connect(m_centralWidget, &MainWindowCentralWidget::welcomeScreenAboutSelected,
+        this, &IDEMainWindow::handleAbout);
+}
+
+void IDEMainWindow::connectViewVisibilitySignals()
+{
+    connect(m_directoryView, &DirectoryViewWidget::visibilityChanged,
+        this, &IDEMainWindow::handleDirectoryViewVisibilityChange);
+    // TODO: Add asset browser and logger view signals here
 }
 
 bool IDEMainWindow::attemptClosingUnsavedTabs()
@@ -153,6 +190,7 @@ void IDEMainWindow::pickGameFolder(const fs::path& gamePath)
     CurrentPyWrightGame::getCurrentGame().setCurrentGame(PyWrightGameInfo::loadFromFolder(gamePath));
     m_currentGameInfo = PyWrightGameInfo::loadFromFolder(gamePath);
     m_centralWidget->setSelectedGame(m_currentGameInfo.value());
+    switchToEditorMode();
     m_statusBar->setPyWrightPathInfo(QString{m_currentGameInfo->getPyWrightFolderPath().c_str()});
     m_topToolbar->updatePyWrightExecutableStatusTip(pickPyWrightExecutable(gamePath));
     m_topToolbar->updateToolbarButtons(!m_currentGameInfo->getPyWrightFolderPath().empty(),
@@ -217,6 +255,16 @@ void IDEMainWindow::handleDirectoryViewOpenNewTab(const QString& path)
     m_centralWidget->openNewEditingTab(fs::path{path.toStdString()});
 }
 
+void IDEMainWindow::handleSettings()
+{
+    // TODO: Implement
+}
+
+void IDEMainWindow::handleAbout()
+{
+    // TODO: Implement
+}
+
 void IDEMainWindow::handleUpdateLineAndCol(Scintilla::sptr_t line, Scintilla::sptr_t col)
 {
     m_statusBar->setCursorPositionInfo(line, col);
@@ -230,4 +278,34 @@ void IDEMainWindow::handleSaveButtonChange(bool enable)
 void IDEMainWindow::handleUndoRedoButtonsChange(bool canUndo, bool canRedo)
 {
     m_topToolbar->updateUndoRedoButtons(canUndo, canRedo);
+}
+
+void IDEMainWindow::handleOpenWelcomeScreen()
+{
+    m_topToolbar->hide();
+    m_statusBar->hide();
+    m_directoryView->hide();
+    // m_loggerView->hide();
+    // m_assetManagerWidget->hide();
+}
+
+void IDEMainWindow::handleDirectoryViewVisibilityChange()
+{
+    m_isDirectoryViewHidden = m_directoryView->isHidden();
+}
+
+void IDEMainWindow::handleAssetBrowserVisibilityChange()
+{
+    // TODO: Implement
+}
+
+void IDEMainWindow::handleLoggerViewVisibilityChange()
+{
+    // TODO: Implement
+}
+
+void IDEMainWindow::closeEvent(QCloseEvent* event)
+{
+    // TODO: Implement
+    event->accept();
 }

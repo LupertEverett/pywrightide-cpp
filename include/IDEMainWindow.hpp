@@ -25,8 +25,13 @@ class IDEMainWindow : public QMainWindow
         bool isAssetBrowserVisible() const;
         bool isLoggerViewVisible() const;
 
+        void switchToEditorMode();
+
+        void closeEvent(QCloseEvent* event) override;
+
     private:
         void connectSignalsAndSlots();
+        void connectViewVisibilitySignals();
         bool attemptClosingUnsavedTabs();
         void pickGame(const PyWrightGameInfo& newGame);
         void pickGameFolder(const fs::path& gamePath);
@@ -37,6 +42,9 @@ class IDEMainWindow : public QMainWindow
         MainWindowTopToolbar* m_topToolbar;
         DirectoryViewWidget* m_directoryView;
         std::optional<PyWrightGameInfo> m_currentGameInfo;
+        bool m_isDirectoryViewHidden;
+        bool m_isAssetBrowserHidden;
+        bool m_isLoggerViewHidden;
 
     private slots:
         void handleNewGameClicked();
@@ -49,8 +57,15 @@ class IDEMainWindow : public QMainWindow
         void handleDirectoryViewToggled(bool status);
         void handleUpdateToolbarToggleButtons();
         void handleDirectoryViewOpenNewTab(const QString& path);
+        void handleSettings();
+        void handleAbout();
 
         void handleUpdateLineAndCol(Scintilla::sptr_t line, Scintilla::sptr_t col);
         void handleSaveButtonChange(bool enable);
         void handleUndoRedoButtonsChange(bool canUndo, bool canRedo);
+
+        void handleOpenWelcomeScreen();
+        void handleDirectoryViewVisibilityChange();
+        void handleAssetBrowserVisibilityChange();
+        void handleLoggerViewVisibilityChange();
 };

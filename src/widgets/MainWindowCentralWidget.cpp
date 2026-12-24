@@ -2,7 +2,8 @@
 #include "widgets/FileEditWidget.hpp"
 
 MainWindowCentralWidget::MainWindowCentralWidget(QWidget* parent)
-    : QWidget(parent)
+    : QWidget(parent),
+      m_welcomeWidget(new WelcomeWidget(this))
 {
     m_tabWidget = new QTabWidget();
     m_tabWidget->setTabsClosable(true);
@@ -12,6 +13,7 @@ MainWindowCentralWidget::MainWindowCentralWidget(QWidget* parent)
     auto main_layout = new QVBoxLayout();
 
     main_layout->addWidget(m_tabWidget);
+    main_layout->addWidget(m_welcomeWidget);
 
     setLayout(main_layout);
 }
@@ -22,6 +24,12 @@ void MainWindowCentralWidget::connectSignalsAndSlots()
         this, &MainWindowCentralWidget::handleRemoveTab);
     connect(m_tabWidget, &QTabWidget::currentChanged,
         this, &MainWindowCentralWidget::handleTabChanged);
+    connect(m_welcomeWidget, &WelcomeWidget::gamePathSelected,
+        this, [&](const fs::path& p) { emit welcomeScreenGameSelected(p); });
+    connect(m_welcomeWidget, &WelcomeWidget::settingsSelected,
+        this, [&]() { emit welcomeScreenSettingsSelected(); });
+    connect(m_welcomeWidget, &WelcomeWidget::aboutSelected,
+        this, [&]() { emit welcomeScreenAboutSelected(); });
 }
 
 void MainWindowCentralWidget::connectFileEditWidgetSignals(const FileEditWidget* widget)
@@ -105,6 +113,19 @@ void MainWindowCentralWidget::openGamePropertiesTab()
     }
 
     openNewTab(m_gamePropertiesWidget.get(), "Game Properties");
+}
+
+void MainWindowCentralWidget::openWelcomeScreen()
+{
+    m_tabWidget->hide();
+    m_welcomeWidget->show();
+    emit welcomeScreenOpened();
+}
+
+void MainWindowCentralWidget::closeWelcomeScreen()
+{
+    m_welcomeWidget->hide();
+    m_tabWidget->show();
 }
 
 bool MainWindowCentralWidget::isFileEditingTab(int index)
