@@ -16,6 +16,7 @@ if (Qt6_FOUND)
 endif()
 
 set(SCINTILLA_BASE_DIR thirdparty/scintilla)
+set(LEXILLA_BASE_DIR thirdparty/lexilla)
 
 set(SCINTILLA_QT_SOURCES
     ${SCINTILLA_BASE_DIR}/qt/ScintillaEdit/ScintillaEdit.cpp
@@ -112,7 +113,53 @@ set(SCINTILLA_QT_INCLUDE_DIRECTORIES
     ${SCINTILLA_BASE_DIR}/qt/ScintillaEdit
 )
 
+set(LEXILLA_SOURCES
+    ${LEXILLA_BASE_DIR}/lexlib/Accessor.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/Accessor.h
+    ${LEXILLA_BASE_DIR}/lexlib/CatalogueModules.h
+    ${LEXILLA_BASE_DIR}/lexlib/CharacterCategory.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/CharacterCategory.h
+    ${LEXILLA_BASE_DIR}/lexlib/CharacterSet.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/CharacterSet.h
+    ${LEXILLA_BASE_DIR}/lexlib/DefaultLexer.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/DefaultLexer.h
+    ${LEXILLA_BASE_DIR}/lexlib/InList.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/InList.h
+    ${LEXILLA_BASE_DIR}/lexlib/LexAccessor.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/LexAccessor.h
+    ${LEXILLA_BASE_DIR}/lexlib/LexerBase.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/LexerBase.h
+    ${LEXILLA_BASE_DIR}/lexlib/LexerModule.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/LexerModule.h
+    ${LEXILLA_BASE_DIR}/lexlib/LexerSimple.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/LexerSimple.h
+    ${LEXILLA_BASE_DIR}/lexlib/OptionSet.h
+    ${LEXILLA_BASE_DIR}/lexlib/PropSetSimple.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/PropSetSimple.h
+    ${LEXILLA_BASE_DIR}/lexlib/SparseState.h
+    ${LEXILLA_BASE_DIR}/lexlib/StringCopy.h
+    ${LEXILLA_BASE_DIR}/lexlib/StyleContext.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/StyleContext.h
+    ${LEXILLA_BASE_DIR}/lexlib/SubStyles.h
+    ${LEXILLA_BASE_DIR}/lexlib/WordList.cxx
+    ${LEXILLA_BASE_DIR}/lexlib/WordList.h
+    ${LEXILLA_BASE_DIR}/lexers/LexWrightScript.cxx
+    ${LEXILLA_BASE_DIR}/include/Lexilla.h
+    ${LEXILLA_BASE_DIR}/include/SciLexer.h
+)
+
+set(LEXILLA_INCLUDE_DIRECTORIES
+    ${LEXILLA_BASE_DIR}/lexlib
+    ${LEXILLA_BASE_DIR}/include
+)
+
 add_library(scintilla_qt STATIC ${SCINTILLA_QT_SOURCES})
+
+add_library(lexilla STATIC ${LEXILLA_SOURCES})
+
+target_include_directories(lexilla PUBLIC ${LEXILLA_INCLUDE_DIRECTORIES} ${SCINTILLA_QT_INCLUDE_DIRECTORIES})
+
+target_include_directories(lexilla PRIVATE ${LEXILLA_INCLUDE_DIRECTORIES} ${SCINTILLA_QT_INCLUDE_DIRECTORIES})
 
 target_include_directories(scintilla_qt PRIVATE
     ${SCINTILLA_BASE_DIR}/include
@@ -133,7 +180,7 @@ target_compile_definitions(scintilla_qt PRIVATE
     -DSCI_LEXER=1
 )
 
-target_link_libraries(scintilla_qt PRIVATE Qt::Widgets)
+target_link_libraries(scintilla_qt PRIVATE lexilla Qt::Widgets)
 if (Qt6_FOUND)
     target_link_libraries(scintilla_qt PRIVATE Qt6::Core5Compat)
 endif()

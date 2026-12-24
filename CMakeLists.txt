@@ -68,6 +68,7 @@ include_directories(pywrightide
     ${INCLUDE_DIRECTORIES}
     include
     ${SCINTILLA_QT_INCLUDE_DIRECTORIES}
+    ${LEXILLA_INCLUDE_DIRECTORIES}
 )
 
 set_target_properties(pywrightide
@@ -81,6 +82,7 @@ target_link_libraries(pywrightide
         Qt::Gui
         Qt::Widgets
         scintilla_qt
+        lexilla
 )
 
 add_custom_command(TARGET pywrightide POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/res" $<TARGET_FILE_DIR:pywrightide>/res)

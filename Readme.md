@@ -40,6 +40,7 @@ Custom-made icons in `/res/icons` and `/res/iconthemes` that are supplied with t
 (the icons that has the Blue Badger), "pwicon.png", which comes from PyWright, and its edited versions "ideicon.ico" and "ideicon.png".
 
 For Scintilla's license, please refer to [thirdparty/scintilla/License.txt](thirdparty/scintilla/License.txt).
+For Lexilla's license, please refer to [thirdparty/lexilla/License.txt](thirdparty/lexilla/License.txt).
 
 ## Credits
 Please refer to [CREDITS.md](CREDITS.md)!
