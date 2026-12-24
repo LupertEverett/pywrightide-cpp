@@ -253,11 +253,14 @@ void DirectoryViewWidget::handleViewContextMenu(const QPoint& pos)
 
     auto menu = new QMenu(this);
 
-    auto index = indexes[0];
-    auto model = static_cast<const QFileSystemModel*>(index.model());
+    QModelIndex index;
+    const QFileSystemModel* model = nullptr;
 
     if (!indexes.isEmpty())
     {
+        index = indexes[0];
+        model = static_cast<const QFileSystemModel*>(index.model());
+
         auto fileName = model->fileName(index);
 
         if (model->isDir(index) && !nonCaseFolders.contains(fileName))
@@ -292,7 +295,7 @@ void DirectoryViewWidget::handleViewContextMenu(const QPoint& pos)
     }
     menu->addAction(m_newCaseAction);
 
-    if (indexes.isEmpty() || model->isDir(index))
+    if (indexes.isEmpty() || (model && model->isDir(index)))
     {
         menu->addSeparator();
         menu->addAction(m_openDirAction);
