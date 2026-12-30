@@ -1,13 +1,15 @@
 #include "data/IconThemes.hpp"
 #include "data/IDESettings.hpp"
 
+#include <filesystem>
+
+namespace fs = std::filesystem;
+
 const auto iconThemesFolder = fs::path{"res/iconthemes"};
 
 bool isIconThemeFolderValid(const std::string& themeFolderName)
 {
-    fs::path folder = iconThemesFolder;
-
-    folder /= themeFolderName;
+    fs::path folder = themeFolderName;
 
     if (!fs::exists(folder) || !fs::is_directory(folder))
         return false;
@@ -57,9 +59,9 @@ void setNewIconTheme(const QString& newIconThemeName)
     settings.setIconTheme(newIconThemeName);
 }
 
-std::vector<QString> queryIconThemes()
+QStringList queryIconThemes()
 {
-    std::vector<QString> result;
+    QStringList result;
 
     for (const auto& dir_entry : fs::directory_iterator{iconThemesFolder})
     {

@@ -2,10 +2,8 @@
 
 #include <vector>
 #include <QString>
+#include <QStringList>
 #include <string>
-#include <filesystem>
-
-namespace fs = std::filesystem;
 
 // Icon names
 const auto ICON_NAME_PYWRIGHT = "pwicon.png";
@@ -52,4 +50,4 @@ QString iconPathFromTheme(const QString& iconName);
 
 void setNewIconTheme(const QString& newIconThemeName);
 
-std::vector<QString> queryIconThemes();
+QStringList queryIconThemes();
