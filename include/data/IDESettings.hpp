@@ -111,6 +111,9 @@ class IDESettings
         bool getShowLoggerView() const;
         void setShowLoggerView(bool newValue);
 
+        bool windowGeometryDataExists() const;
+        bool windowStateDataExists() const;
+
     private:
         QSettings* m_settings;
 

@@ -27,6 +27,9 @@ IDEMainWindow::IDEMainWindow()
 
     auto settings = IDESettings::getSettings();
 
+    if (settings.windowGeometryDataExists())
+        restoreGeometry(settings.getWindowGeometry());
+
     m_isDirectoryViewHidden = !settings.getShowDirectoryView();
     m_isAssetBrowserHidden = false /* !settings.getShowAssetBrowser() */;
     m_isLoggerViewHidden = false /* !settings.getShowLoggerView() */;

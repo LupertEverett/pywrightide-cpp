@@ -299,3 +299,13 @@ void IDESettings::setShowLoggerView(bool newValue)
 {
     m_settings->setValue(SHOW_LOGGER_VIEW_KEY, newValue);
 }
+
+bool IDESettings::windowGeometryDataExists() const
+{
+    return !m_settings->value(WINDOW_GEOMETRY_KEY).isNull();
+}
+
+bool IDESettings::windowStateDataExists() const
+{
+    return !m_settings->value(WINDOW_STATE_KEY).isNull();
+}
