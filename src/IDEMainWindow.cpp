@@ -1,10 +1,13 @@
 #include "IDEMainWindow.hpp"
 #include "data/PyWrightFolder.hpp"
+#include "dialogs/AboutDialog.hpp"
 #include "dialogs/NewGameDialog.hpp"
 #include "dialogs/OpenGameDialog.hpp"
 #include "dialogs/SettingsDialog.hpp"
+#include "dialogs/AboutDialog.hpp"
 
 #include "data/IDESettings.hpp"
+#include "widgets/MainWindowTopToolbar.hpp"
 
 #include <QIcon>
 #include <QFileDialog>
@@ -86,6 +89,10 @@ void IDEMainWindow::connectSignalsAndSlots()
         this, &IDEMainWindow::handleRedoClicked);
     connect(m_topToolbar, &MainWindowTopToolbar::directoryViewToggled,
         this, &IDEMainWindow::handleDirectoryViewToggled);
+    connect(m_topToolbar, &MainWindowTopToolbar::settingsClicked,
+        this, &IDEMainWindow::handleSettings);
+    connect(m_topToolbar, &MainWindowTopToolbar::aboutClicked,
+        this, &IDEMainWindow::handleAbout);
     connect(m_directoryView, &DirectoryViewWidget::openNewTab,
         this, &IDEMainWindow::handleDirectoryViewOpenNewTab);
     connect(m_directoryView, &DirectoryViewWidget::updateToolbarToggleButtons,
@@ -265,7 +272,8 @@ void IDEMainWindow::handleSettings()
 
 void IDEMainWindow::handleAbout()
 {
-    // TODO: Implement
+    auto aboutDialog = new AboutDialog(this);
+    aboutDialog->exec();
 }
 
 void IDEMainWindow::applySettings()

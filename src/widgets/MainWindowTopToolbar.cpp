@@ -196,4 +196,6 @@ void MainWindowTopToolbar::connectSignalsAndSlots()
         this, [this]() { emit directoryViewToggled(m_directoryViewToggleAction->isChecked()); });
     connect(m_settingsAction, &QAction::triggered,
         this, [this]() { emit settingsClicked(); });
+    connect(m_aboutAction, &QAction::triggered,
+        this, [this]() { emit aboutClicked(); });
 }
