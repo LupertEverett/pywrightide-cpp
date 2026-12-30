@@ -93,3 +93,5 @@ target_link_libraries(pywrightide
 )
 
 add_custom_command(TARGET pywrightide POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_SOURCE_DIR}/res" $<TARGET_FILE_DIR:pywrightide>/res)
+add_custom_command(TARGET pywrightide POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/CREDITS.md" $<TARGET_FILE_DIR:pywrightide>)
+add_custom_command(TARGET pywrightide POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE" $<TARGET_FILE_DIR:pywrightide>)
