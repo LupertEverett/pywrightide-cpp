@@ -9,7 +9,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-include(qt.cmake)
 include(scintilla-qt.cmake)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Gui Widgets)
@@ -71,7 +70,7 @@ set(PYWRIGHTIDE_SOURCES
     include/IDEMainWindow.hpp
 )
 
-qt_add_executable(pywrightide ${PYWRIGHTIDE_SOURCES})
+add_executable(pywrightide ${PYWRIGHTIDE_SOURCES})
 
 include_directories(pywrightide
     ${INCLUDE_DIRECTORIES}
