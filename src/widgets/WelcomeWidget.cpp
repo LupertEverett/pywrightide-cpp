@@ -52,7 +52,7 @@ WelcomeWidget::WelcomeWidget(QWidget* parent)
     auto lastGamePath = fs::path{settings.getAutoloadLastGamePath().toStdString()};
     bool lastGameExists = fs::exists(lastGamePath) && fs::is_directory(lastGamePath);
 
-    m_infoLabel->setVisible(!lastGameExists);
+    m_infoLabel->setVisible(!lastGamePath.empty() && !lastGameExists);
 
     // Left side buttons
     auto newGameIcon = iconPathFromTheme(ICON_NAME_NEW_GAME);
