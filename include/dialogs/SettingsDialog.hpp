@@ -7,6 +7,7 @@
 #include <QSpinBox>
 #include <QDialogButtonBox>
 #include <QFontComboBox>
+#include <QPushButton>
 
 
 class SettingsDialog : public QDialog
@@ -38,7 +39,7 @@ class SettingsDialog : public QDialog
         QPushButton* m_colorEditorDialogButton;
         QCheckBox* m_enableWordWrapCheckBox;
         QCheckBox* m_highlightMatchingTextCheckBox;
-        QCheckBox* m_highlightStyleComboBox;
+        QComboBox* m_highlightStyleComboBox;
         QCheckBox* m_enableAutocompletionCheckBox;
         QSpinBox* m_autocompletionThresholdSpinBox;
         QFontComboBox* m_fontNameComboBox;

@@ -23,6 +23,7 @@ find_package(Qt${QT_VERSION_MAJOR}
 set(PYWRIGHTIDE_SOURCES
     src/main.cpp
     src/IDEMainWindow.cpp
+    src/data/ColorThemes.cpp
     src/data/IDESettings.cpp
     src/data/IconThemes.cpp
     src/data/PyWrightCase.cpp
@@ -45,6 +46,7 @@ set(PYWRIGHTIDE_SOURCES
     src/dialogs/CasePropertiesEditorDialog.cpp
     src/dialogs/IconPickerDialog.cpp
     src/dialogs/OpenGameDialog.cpp
+    src/dialogs/SettingsDialog.cpp
     # Include the header files too otherwise you'll get linking errors
     include/widgets/DirectoryViewWidget.hpp
     include/widgets/FileEditWidget.hpp
@@ -60,6 +62,7 @@ set(PYWRIGHTIDE_SOURCES
     include/dialogs/CasePropertiesEditorDialog.hpp
     include/dialogs/IconPickerDialog.hpp
     include/dialogs/OpenGameDialog.hpp
+    include/dialogs/SettingsDialog.hpp
     include/widgets/CasePropertiesWidget.hpp
     include/widgets/GamePropertiesWidget.hpp
     include/widgets/GameIntroWidget.hpp
