@@ -2,6 +2,7 @@
 #include "data/PyWrightFolder.hpp"
 #include "dialogs/NewGameDialog.hpp"
 #include "dialogs/OpenGameDialog.hpp"
+#include "dialogs/SettingsDialog.hpp"
 
 #include "data/IDESettings.hpp"
 
@@ -257,10 +258,17 @@ void IDEMainWindow::handleDirectoryViewOpenNewTab(const QString& path)
 
 void IDEMainWindow::handleSettings()
 {
-    // TODO: Implement
+    auto settingsDialog = new SettingsDialog(this);
+    connect(settingsDialog, &SettingsDialog::settingsChanged, this, &IDEMainWindow::applySettings);
+    settingsDialog->exec();
 }
 
 void IDEMainWindow::handleAbout()
+{
+    // TODO: Implement
+}
+
+void IDEMainWindow::applySettings()
 {
     // TODO: Implement
 }

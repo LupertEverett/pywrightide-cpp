@@ -30,6 +30,7 @@ class MainWindowTopToolbar : public QToolBar
         void undoClicked();
         void redoClicked();
         void directoryViewToggled(bool toggle);
+        void settingsClicked();
 
     private:
         void createActions();

@@ -60,6 +60,8 @@ class IDEMainWindow : public QMainWindow
         void handleSettings();
         void handleAbout();
 
+        void applySettings();
+
         void handleUpdateLineAndCol(Scintilla::sptr_t line, Scintilla::sptr_t col);
         void handleSaveButtonChange(bool enable);
         void handleUndoRedoButtonsChange(bool canUndo, bool canRedo);
