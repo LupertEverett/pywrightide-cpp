@@ -144,12 +144,10 @@ void MainWindowTopToolbar::createActions()
 
     auto settingsIconPath = iconPathFromTheme(ICON_NAME_SETTINGS);
     m_settingsAction = new QAction(QIcon(settingsIconPath), QString("Settings"));
-    m_settingsAction->setEnabled(false);
     m_settingsAction->setStatusTip("Open Settings");
 
     auto aboutIconPath = iconPathFromTheme(ICON_NAME_ABOUT);
     m_aboutAction = new QAction(QIcon(aboutIconPath), QString("About"));
-    m_aboutAction->setEnabled(false);
     m_aboutAction->setStatusTip("About PyWright IDE");
 
     addAction(m_newPyWrightGameAction);
